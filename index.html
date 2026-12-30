@@ -21,7 +21,7 @@ section{display:grid;gap:12px}#how,#al{border-top:1.5px solid #d3dce2;padding-to
 <p>초대받은 이메일로 Claude에 로그인해야 들어갈 수 있습니다.</p>
 </main><script>{
 const $=i=>document.getElementById(i),ua=navigator.userAgent,K=/KAKAOTALK/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),here=location.origin+location.pathname;
-const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ask=null;
+const alone=matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||navigator.standalone;let ask=null;
 const Q=new URLSearchParams(location.search),G=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}},get=()=>{try{return JSON.parse(G('al'))}catch{return null}},can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const dec=s=>{try{const h=s.trim().match(/(?:#n=|^)([\w-]{40,})$/)[1],v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v.u)&&v.k?v:null}catch{return null}};
 const came=location.hash.startsWith('#n=')?dec(location.hash):null;if(came){const o=get();G('al',JSON.stringify({...came,id:o&&o.id,on:o&&o.on&&o.u===came.u&&o.r===came.r}));if(!K)history.replaceState(null,'',location.pathname+location.search)}
